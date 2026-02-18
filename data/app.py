@@ -20,10 +20,10 @@ st.dataframe(df.head())
 st.markdown("---")
 
 
-# Funcionalidad A: Filtros por Sucursal
-st.sidebar.header("Filtros")
-sucursal = st.sidebar.selectbox("Seleccionar Sucursal", df['sucursal'].unique())
+# Funcionalidad B: KPIs Generales
+total_ingresos = df['ingreso'].sum()
+total_unidades = df['unidades'].sum()
 
-df_filtered = df[df['sucursal'] == sucursal]
-st.subheader(f"Ventas de la sucursal: {sucursal}")
-st.bar_chart(df_filtered.set_index('producto')['ingreso'])
+col1, col2 = st.columns(2)
+col1.metric("Ingresos Totales", f"${total_ingresos}")
+col2.metric("Unidades Vendidas", f"{total_unidades}")
